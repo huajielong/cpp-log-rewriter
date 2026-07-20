@@ -134,21 +134,25 @@ Phase 2 ─ 十步隔离执行（可重复）
 
 ### 前置条件
 
-- [Claude Code](https://claude.ai/code)（已安装并登录）
-- Git
-- Python 3
+- **[Claude Code](https://claude.ai/code)**（已安装并登录）— 本 Skill 运行在 Claude Code 中
+- **Git**
+- **Python 3** — 核心脚本依赖
 
 ### 安装步骤
 
-```bash
-# 1. 克隆仓库到本地
-git clone <repo-url> /path/to/cpp-log-rewriter
+#### 方式一：作为 Claude Code Skill 安装（推荐）
 
-# 2. 配置 Claude Code 技能路径
+```bash
+# 1. 克隆仓库
+git clone https://github.com/huajielong/cpp-log-rewriter.git
+
+# 2. 配置 Claude Code 识别此 Skill
 #
-# 编辑 Claude Code 全局设置文件（通常位于 ~/.claude/settings.json 或项目 .claude/settings.json），
-# 将技能仓库所在目录加入 claude_skills 列表：
+# 编辑 Claude Code 的 settings.json 文件：
+#   - 全局设置：~/.claude/settings.json
+#   - 或项目内设置：在目标 C++ 项目的 .claude/settings.json
 #
+# 将本仓库的父目录加入 claude_skills 列表：
 # {
 #   "skills": {
 #     "claude_skills": [
@@ -157,17 +161,44 @@ git clone <repo-url> /path/to/cpp-log-rewriter
 #   }
 # }
 #
-# 或者将本仓库直接放在已有的 claude_skills 目录下。
+# ⚠️ 路径必须指向包含 SKILL.md 的目录（即仓库根目录），
+#    而不是仓库的父目录或子目录。
 
 # 3. 验证安装
-# 在 Claude Code 中输入以下任一关键词：
-#   "日志合规"、"日志改写"、"log message rewrite"、"字符串同义改写"
+# 在 Claude Code 中（在任意 C++ 项目下），输入以下任一关键词：
+#   - "日志合规" / "日志改写"
+#   - "log message rewrite"
+#   - "字符串同义改写"
+#   - "改写日志msg"
 # Skill 应自动激活并进入 Phase 0 项目适配流程。
-
-# 4. 首次使用
-# 回答 Phase 0 的问卷（日志 API、文件范围、编译系统等），
-# 生成 Phase 1 配置文件，之后即可在任意 C++ 项目上执行 Phase 2。
 ```
+
+#### 方式二：作为独立脚本使用（不依赖 Claude Code）
+
+如果你只需要提取/替换工具，不运行 Agent 改写流程：
+
+```bash
+# 字符串提取
+python scripts/log_strings_extractor.py --files filelist.txt --output-dir ./output
+
+# 字符串替换
+python scripts/log_strings_applier.py --rewrites rewrites.json --locations locations.json
+
+# 重试失败条目
+python scripts/log_strings_retry.py --invalid invalid_entries.json --output-dir ./retry
+```
+
+所有脚本支持 `--help` 查看完整选项。
+
+### 首次使用流程
+
+安装完成后，在目标 C++ 项目目录中启动 Claude Code，触发 Skill 后：
+
+1. **Phase 0** — 回答问卷（日志 API、文件范围、编译系统等），了解项目
+2. **Phase 1** — 生成 `log_rewrite_config.yaml` 配置文件
+3. **Phase 2** — 执行提取→改写→替换→编译→提交的完整流程
+
+详细指南见 [`references/guide_phase0_project_adaptation.md`](references/guide_phase0_project_adaptation.md) 和 [`references/guide_phase1_configuration.md`](references/guide_phase1_configuration.md)。
 
 ### 配置示例
 
