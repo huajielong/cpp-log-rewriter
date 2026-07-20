@@ -1,0 +1,69 @@
+#
+# ==============================================================================
+# C++ 日志字符串合规改写 - 配置模板
+# ==============================================================================
+#
+# 修改此文件后，再次执行本 skill 时会自动读取新配置。
+# 不需要修改 key 名称，只改 value 即可。
+#
+# ==============================================================================
+
+# ---- 项目基本信息 ----
+project:
+  name: ""                 # 项目名称（仅用于日志/提交信息）
+  language: "C++"          # 项目语言
+
+# ---- 文件范围 ----
+file_scope:
+  source_dir: ""           # 源文件根目录（相对或绝对路径）
+  include_patterns:        # 要处理的文件 glob 模式
+    - "*.cc"
+    - "*.hh"
+    - "*.cpp"
+  exclude_patterns:        # 排除的文件 glob 模式（支持路径匹配）
+    - "**/build*/**"
+    - "**/unittest/**"
+
+# ---- 日志 API 识别模式 ----
+# 提取器用这些正则识别日志字符串上下文。
+# 每条模式匹配一行中是否包含该 API 调用。
+log_patterns:
+  default:
+    - "printf"
+    - "fprintf"
+    - "sprintf"
+    - "cout"
+    - "cerr"
+    - "LITHO_SOFT_ASSERT"
+    - "exitprogram"
+    - "LOG\("
+  # 额外自定义模式（用于本项目特有的日志宏）
+  extra_patterns_file: ""   # 指向一个文本文件，每行一个正则
+
+# ---- 过滤设置 ----
+filter:
+  min_word_count: 3        # 最少有意义的单词数，低于此值跳过
+  skip_format_only: true   # 跳过纯格式字符串（如 "%s\n"）
+
+# ---- 改写设置 ----
+rewrite:
+  agent_batch_size: 25     # 每批最多多少条字符串交给一个子 Agent
+  preserve_terms:          # 保留不动的技术术语（同义改写时不变）
+                          # 按实际项目补充，如 OPC, MPC, EPE, CD, RLK, BSPEF
+    - "GPU"
+    - "CPU"
+    - "API"
+    - "EDA"
+  commit_prefix: ""        # 提交信息前缀，如 "PROJ-123"（留空则自动检测）
+  fix_typos: false         # true = 改写时修正原文中的拼写错误（如 "qualt" → "quote"）
+
+# ---- 编译验证 + 回归测试 ----
+# 编译命令：改写后验证代码能否正常编译
+# 测试命令：编译通过后运行测试套件，检测行为回归（可为空，跳过后自动跳过）
+build:
+  system: "cmake"          # cmake, make, autotools, custom
+  # --- CMake ---
+  # release_command: "mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j$(nproc)"
+  # debug_command: "mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Debug .. && make -j$(nproc)"
+  test_command: ""         # 测试命令，如 "cd build && ctest --output-on-failure -j$(nproc)"
+                           # 留空则跳过回归测试（Step 0 的 tests.skipped, Step R 不执行）

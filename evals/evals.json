@@ -1,0 +1,29 @@
+{
+  "skill_name": "cpp-log-rewriter",
+  "evals": [
+    {
+      "id": 0,
+      "name": "base-layer-single-file",
+      "prompt": "对 test-workspace/inputs/DataProcessWindow.cc 中的日志字符串进行合规改写。\n步骤：\n1. 将文件路径写入 /tmp/files.txt（如果不存在则创建）\n2. 使用提取脚本提取字符串\n3. 用 SubAgent 改写\n4. 用替换脚本应用改写",
+      "files": [
+        "test-workspace/inputs/DataProcessWindow.cc"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "opc-file-with-addmessage",
+      "prompt": "对 test-workspace/inputs/OpcvSbar.cc 中的日志字符串进行合规改写。\n步骤：\n1. 将文件路径写入 /tmp/files_opc.txt\n2. 使用提取脚本提取字符串\n3. 用 SubAgent 改写\n4. 用替换脚本应用改写",
+      "files": [
+        "test-workspace/inputs/OpcvSbar.cc"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "header-file-with-asserts",
+      "prompt": "对 test-workspace/inputs/LithoAssert.hh 中的断言消息字符串进行同义合规改写。\n步骤：\n1. 写文件列表\n2. 提取字符串\n3. SubAgent 改写\n4. 替换应用",
+      "files": [
+        "test-workspace/inputs/LithoAssert.hh"
+      ]
+    }
+  ]
+}

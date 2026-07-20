@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-07-17T17:25:18.770006",
+  "python": "python",
+  "total": 3,
+  "passed": 3,
+  "warned": 0,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "id": 0,
+      "name": "base-layer-single-file",
+      "status": "pass",
+      "errors": [],
+      "summary": {
+        "total_strings": 22,
+        "log_strings": 22,
+        "suspect_strings": 0,
+        "files_processed": 1
+      },
+      "context_levels": [
+        "L0",
+        "L1"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "opc-file-with-addmessage",
+      "status": "pass",
+      "errors": [],
+      "summary": {
+        "total_strings": 21,
+        "log_strings": 19,
+        "suspect_strings": 2,
+        "files_processed": 1
+      },
+      "context_levels": [
+        "L0",
+        "L1"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "header-file-with-asserts",
+      "status": "pass",
+      "errors": [],
+      "summary": {
+        "total_strings": 18,
+        "log_strings": 14,
+        "suspect_strings": 4,
+        "files_processed": 1
+      },
+      "context_levels": [
+        "L0",
+        "L1"
+      ]
+    }
+  ]
+}

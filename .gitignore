@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Test workspace outputs (generated during evals)
+test-workspace/outputs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Temp files used by the skill
+/tmp/log_work/
+
+# Project instructions for Claude Code (per-project, not in git)
+CLAUDE.md
